@@ -58,9 +58,10 @@ export default function DashboardPage() {
       d.type.toLowerCase().includes(search.toLowerCase())
   );
 
+  const scoredDocs = documents.filter((d) => d.score !== null);
   const avgScore =
-    documents.length > 0
-      ? documents.reduce((sum, d) => sum + (d.score ?? 0), 0) / documents.filter((d) => d.score !== null).length || 0
+    scoredDocs.length > 0
+      ? scoredDocs.reduce((sum, d) => sum + (d.score as number), 0) / scoredDocs.length
       : 0;
 
   const recent = filtered.slice(0, 10);
@@ -107,7 +108,7 @@ export default function DashboardPage() {
             <div>
               <p className="text-sm text-gray-500 dark:text-gray-400">Average Score</p>
               <p className="text-2xl font-bold text-gray-900 dark:text-white">
-                {documents.filter((d) => d.score !== null).length > 0 ? avgScore.toFixed(1) : '—'}
+                {scoredDocs.length > 0 ? avgScore.toFixed(1) : '—'}
               </p>
             </div>
           </div>
